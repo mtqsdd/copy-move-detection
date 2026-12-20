@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>复制粘贴篡改检测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#17263a;font:16px/1.6 system-ui,sans-serif}main{max-width:860px;margin:50px auto;padding:0 20px}h1{margin:0;font-size:clamp(26px,5vw,40px);line-height:1.25}header p{color:#475b70;margin:12px 0 26px}section{background:white;border:1px solid #dce4ec;border-radius:14px;padding:24px;margin:16px 0}.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}button,select,input{font:inherit}button{background:#204570;color:white;border:0;border-radius:8px;padding:7px 15px;cursor:pointer}button:disabled{opacity:.45;cursor:default}select{max-width:100%;padding:6px}canvas{display:block;max-width:100%;height:auto;background:#e4ebf2;border-radius:4px}canvas[hidden]{display:none}#result{margin:0 0 14px;white-space:pre-line}small{color:#475b70}
+</style>
+<main>
+<header><h1>复制粘贴篡改检测</h1><p>在单张图像内查找疑似重复区域。图片在本机浏览器中处理。</p></header>
+<section aria-label="输入与操作">
+<label for="image">选择图片（PNG、JPEG、WebP）</label><br>
+<input id="image" type="file" accept="image/png,image/jpeg,image/webp">
+<div class="controls">
+<label for="sample">或试用样图</label>
+<select id="sample">
+<option value="">选择样图</option>
+<option value="original">原图对照</option>
+<option value="copy">复制粘贴样图</option>
+<option value="repeat">天然重复图案模拟</option>
+</select>
+<button id="run" disabled>运行检测</button><button id="save" disabled>保存标注图</button>
+</div>
+</section>
+<section aria-label="结果">
+<p id="result" role="status">请选择待检图片。</p>
+<canvas id="preview" hidden aria-label="图像及检测标注"></canvas>
+<small>橙框与青框表示匹配区域。重复纹理也可能产生匹配，需结合图像内容判断。</small>
+</section>
+</main>
+<script src="detector.js"></script>
+<script src="app.js"></script>
+</html>
